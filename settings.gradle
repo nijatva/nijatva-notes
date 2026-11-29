@@ -3,6 +3,15 @@ pluginManagement {
         google()
         mavenCentral()
         gradlePluginPortal()
+        // nijatva-guard: the no-GMS check, published from nijatva-guard's publish.yml.
+        maven {
+            name = "NijatvaGuard"
+            url = uri("https://maven.pkg.github.com/nijatva/nijatva-guard")
+            credentials {
+                username = System.getenv("GITHUB_ACTOR") ?: ""
+                password = System.getenv("GITHUB_TOKEN") ?: ""
+            }
+        }
     }
 }
 dependencyResolutionManagement {

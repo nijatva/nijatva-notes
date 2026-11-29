@@ -1,5 +1,8 @@
 plugins {
     id 'com.android.application'
+    // Fails the build if Google Play Services, Firebase, Play Core or an ad/analytics SDK
+    // reaches any classpath, transitively included. The suite's promise as a build failure.
+    id 'in.nijatva.guard' version '0.1.2'
 }
 
 android {
