@@ -17,10 +17,28 @@ android {
         versionName '0.3.0'
     }
 
+    // Release signing comes from the environment, so a release APK is never signed with a
+    // key that lives in the repository. The release workflow sets these four variables.
+    signingConfigs {
+        if (System.getenv("NIJATVA_KEYSTORE") != null) {
+            create("release") {
+                storeFile file(System.getenv("NIJATVA_KEYSTORE"))
+                storePassword System.getenv("NIJATVA_STORE_PASSWORD")
+                keyAlias System.getenv("NIJATVA_KEY_ALIAS")
+                keyPassword System.getenv("NIJATVA_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // No key in the environment means an unsigned release APK, which the release
+            // workflow refuses to publish. That is the intended failure.
+            if (System.getenv("NIJATVA_KEYSTORE") != null) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 
