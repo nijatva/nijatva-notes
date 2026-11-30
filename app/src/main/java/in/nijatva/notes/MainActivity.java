@@ -50,6 +50,34 @@ public class MainActivity extends Activity {
         uiSig = paletteSig();
         setContentView(buildUi());
         reload();
+        handleShareIntent(getIntent());
+    }
+
+    /**
+     * "Share to Nijatva Notes" from any app lands here: the shared text becomes a new note,
+     * so the suite can hand something over without Notes ever asking for a permission.
+     */
+    private void handleShareIntent(Intent intent) {
+        if (intent == null || !Intent.ACTION_SEND.equals(intent.getAction())) return;
+        CharSequence text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT);
+        if (text == null || text.length() == 0) return;
+        CharSequence subject = intent.getCharSequenceExtra(Intent.EXTRA_SUBJECT);
+        String body = text.toString();
+        String title;
+        if (subject != null && subject.length() > 0) {
+            title = subject.toString();
+        } else {
+            int nl = body.indexOf('\n');
+            title = (nl > 0 ? body.substring(0, nl) : body).trim();
+            if (title.length() > 60) title = title.substring(0, 60);
+        }
+        if (title.length() == 0) title = "Shared note";
+        Store.Note note = store.create(Store.NB_DEFAULT);
+        note.title = title;
+        note.body = body;
+        store.save(note);
+        Toast.makeText(this, "Saved to Notes", Toast.LENGTH_SHORT).show();
+        reload();
     }
 
     @Override
