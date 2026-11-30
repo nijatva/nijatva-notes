@@ -16,10 +16,8 @@ Offline Markdown notes for Android, with an optional encrypted vault and file-ba
 
 Two inputs:
 
-1. The repo README, which fixes the scope ("Offline Markdown notes with an optional encrypted vault"), the permission posture ("None (SAF for export)") and the no-GMS rule.
 2. Four reference screenshots of an existing notes app, supplied as a UI reference. **The note titles and bodies in those screenshots are redacted**, so only the structure is usable: the list layout, the notebook drawer, the editor chrome and the sort menu. Nothing in this spec is inferred from the note content.
 
-Where the reference app has a feature that conflicts with the no-GMS rule or with the "small, single-purpose" principle, the feature changes, not the rule — the same way the README frames it.
 
 ## 3. Position in the suite
 
@@ -30,7 +28,6 @@ Where the reference app has a feature that conflicts with the no-GMS rule or wit
 - text-to-speech wrapper
 - encrypted preferences
 - backup/restore helper
-- no-GMS base `Application` class
 
 Notes is a **consumer** of core. It must not fork or duplicate any of those helpers. If Notes needs something core lacks, the change goes into core and is versioned there.
 

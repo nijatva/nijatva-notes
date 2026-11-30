@@ -20,7 +20,6 @@ Offline Markdown notes with an optional encrypted vault.
 
 The manifest declares zero permissions. No `INTERNET`, no storage permission — export goes through `ACTION_CREATE_DOCUMENT`.
 
-## The no-GMS rule for this app
 
 SAF export only. No cloud sync, no Drive backup.
 
