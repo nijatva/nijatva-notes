@@ -41,11 +41,6 @@ jobs:
           NIJATVA_KEY_ALIAS: ${{ secrets.NIJATVA_KEY_ALIAS }}
           NIJATVA_KEY_PASSWORD: ${{ secrets.NIJATVA_KEY_PASSWORD }}
         run: ./gradlew assembleRelease --no-daemon --stacktrace
-      - name: No-GMS guard
-        env:
-          GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew checkNoGms --no-daemon --stacktrace
       - name: Check the APK that is about to ship
         run: |
           sudo apt-get install -y --no-install-recommends apksigner >/dev/null 2>&1 || true

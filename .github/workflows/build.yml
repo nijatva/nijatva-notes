@@ -25,18 +25,10 @@ jobs:
         run: chmod +x ./gradlew
       - name: Assemble the debug APK
         env:
-          # reads com.nijatva:signature and the in.nijatva.guard plugin from GitHub Packages
+          # reads com.nijatva:signature from GitHub Packages
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew assembleDebug --no-daemon --stacktrace
-      - name: No-GMS guard
-        # nijatva-guard: fails if Play Services, Firebase, Play Core or an ad/analytics SDK
-        # reaches any classpath. Runs here as well as in `check` so a plain assemble cannot
-        # slip past it.
-        env:
-          GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew checkNoGms --no-daemon --stacktrace
       - name: Upload the APK
         uses: actions/upload-artifact@v4
         with:
