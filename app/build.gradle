@@ -1,5 +1,6 @@
 plugins {
     id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
     // Fails the build if Google Play Services, Firebase, Play Core or an ad/analytics SDK
     // reaches any classpath, transitively included. The suite's promise as a build failure.
 }
@@ -39,6 +40,15 @@ android {
                 signingConfig signingConfigs.release
             }
         }
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    sourceSets {
+        // Kotlin lives beside the Java that has not been converted yet.
+        main.java.srcDirs += 'src/main/kotlin'
     }
 
     compileOptions {
