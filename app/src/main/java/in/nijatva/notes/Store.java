@@ -157,6 +157,7 @@ public class Store {
                 deleteQuietly(new File(new File(notesDir, n.notebook), n.id + ".enc"));
             }
             saveIndex();
+            Hub.publish(ctx, n);
         } catch (Exception ignored) {
         }
     }
@@ -181,12 +182,14 @@ public class Store {
         n.deleted = true;
         n.deletedAt = System.currentTimeMillis();
         saveIndex();
+        Hub.remove(ctx, n.id);
     }
 
     public void restore(Note n) {
         n.deleted = false;
         n.deletedAt = 0;
         saveIndex();
+        Hub.publish(ctx, n);
     }
 
     public void deleteForever(Note n) {
@@ -194,6 +197,7 @@ public class Store {
         deleteQuietly(new File(new File(notesDir, n.notebook), n.id + (n.locked ? ".md" : ".enc")));
         notes.remove(n);
         saveIndex();
+        Hub.remove(ctx, n.id);
     }
 
     /** Removes the note's file only, leaving the note in the index - used when a
