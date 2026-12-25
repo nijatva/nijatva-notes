@@ -49,4 +49,8 @@ jobs:
       - name: Attach the APK to the release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload "${GITHUB_REF_NAME}" app/build/outputs/apk/release/*.apk --clobber
+        run: |
+          # The release may not exist yet: this workflow uploads, it does not create.
+          # Create it on the tag if it is missing, then attach the APK.
+          gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1 || gh release create "${GITHUB_REF_NAME}" --generate-notes --title "Nijatva Notes ${GITHUB_REF_NAME}"
+          gh release upload "${GITHUB_REF_NAME}" app/build/outputs/apk/release/*.apk --clobber
