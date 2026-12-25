@@ -1,4 +1,4 @@
-package in.nijatva.notes
+package `in`.nijatva.notes
 
 import android.app.Activity
 import android.content.Context
